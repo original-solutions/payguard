@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PayGuard — Stop Chasing Payments. Start Getting Paid.</title>
+  <meta name="description" content="Payment protection for contractors, tradies, and freelancers. Know your client's risk before you start. Get paid on time, every time.">
+  <meta property="og:title" content="PayGuard — Stop Chasing Payments. Start Getting Paid.">
+  <meta property="og:description" content="67% of contractors experience late payment. Find out your client risk score — free calculator + waitlist for the tool that protects your cash flow.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://original-solutions.github.io/payguard">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+  <script defer data-domain="payguard" src="https://plausible.io/js/script.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #0f172a; --slate: #1e293b; --slate-light: #334155;
+      --emerald: #10b981; --emerald-dark: #059669; --emerald-glow: rgba(16,185,129,.15);
+      --amber: #f59e0b; --amber-glow: rgba(245,158,11,.15);
+      --red: #ef4444; --red-glow: rgba(239,68,68,.15);
+      --green: #22c55e; --green-glow: rgba(34,197,94,.15);
+      --text: #f1f5f9; --text-muted: #94a3b8; --text-dim: #64748b;
+      --radius: 12px; --max-w: 1100px;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--navy); color: var(--text); line-height: 1.6; }
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 1.25rem; }
+    a { color: var(--emerald); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* NAV */
+    nav { padding: 1.25rem 0; border-bottom: 1px solid var(--slate); }
+    nav .container { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.35rem; font-weight: 700; display: flex; align-items: center; gap: .4rem; color: var(--text); }
+    .logo span { color: var(--emerald); }
+    .nav-cta { background: var(--emerald); color: var(--navy); padding: .55rem 1.25rem; border-radius: 8px; font-weight: 600; font-size: .9rem; transition: background .2s; }
+    .nav-cta:hover { background: var(--emerald-dark); text-decoration: none; }
+
+    /* HERO */
+    .hero { padding: 5rem 0 4rem; text-align: center; }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.25rem); font-weight: 800; line-height: 1.15; margin-bottom: 1.25rem; }
+    .hero h1 em { font-style: normal; color: var(--emerald); }
+    .hero p { font-size: 1.2rem; color: var(--text-muted); max-width: 640px; margin: 0 auto 2rem; }
+    .hero-stat { display: inline-block; background: var(--red-glow); border: 1px solid rgba(239,68,68,.3); color: var(--red); font-weight: 600; padding: .4rem 1rem; border-radius: 20px; font-size: .9rem; margin-bottom: 1.5rem; }
+    .hero-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: .75rem 1.75rem; border-radius: 8px; font-weight: 600; font-size: 1rem; transition: all .2s; cursor: pointer; border: none; text-decoration: none; }
+    .btn-primary { background: var(--emerald); color: var(--navy); }
+    .btn-primary:hover { background: var(--emerald-dark); text-decoration: none; }
+    .btn-outline { border: 2px solid var(--slate-light); color: var(--text); background: transparent; }
+    .btn-outline:hover { border-color: var(--emerald); color: var(--emerald); text-decoration: none; }
+
+    /* SECTION */
+    section { padding: 4.5rem 0; }
+    .section-label { text-transform: uppercase; font-size: .8rem; letter-spacing: .12em; color: var(--emerald); font-weight: 600; margin-bottom: .5rem; }
+    .section-title { font-size: clamp(1.6rem, 3.5vw, 2.25rem); font-weight: 700; margin-bottom: 1rem; }
+    .section-sub { color: var(--text-muted); max-width: 620px; margin-bottom: 2.5rem; }
+
+    /* PROBLEM */
+    .problem { background: var(--slate); border-top: 1px solid var(--slate-light); border-bottom: 1px solid var(--slate-light); }
+    .problem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+    .problem-card { background: var(--navy); padding: 1.75rem; border-radius: var(--radius); border: 1px solid var(--slate-light); }
+    .problem-card .icon { font-size: 1.75rem; margin-bottom: .75rem; }
+    .problem-card h3 { font-size: 1.1rem; margin-bottom: .5rem; }
+    .problem-card p { color: var(--text-muted); font-size: .95rem; }
+    .problem-card .quote { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--red); padding-left: .75rem; margin-top: .75rem; font-size: .85rem; }
+
+    /* CALCULATOR */
+    .calculator { background: var(--navy); }
+    .calc-container { max-width: 640px; margin: 0 auto; }
+    .calc-card { background: var(--slate); border: 1px solid var(--slate-light); border-radius: var(--radius); padding: 2.5rem; }
+    .calc-progress { display: flex; gap: .35rem; margin-bottom: 2rem; }
+    .calc-progress .bar { flex: 1; height: 4px; border-radius: 2px; background: var(--slate-light); transition: background .3s; }
+    .calc-progress .bar.active { background: var(--emerald); }
+    .calc-progress .bar.done { background: var(--emerald-dark); }
+    .calc-question { margin-bottom: 1.5rem; }
+    .calc-question h3 { font-size: 1.15rem; margin-bottom: .35rem; }
+    .calc-question p { color: var(--text-muted); font-size: .9rem; margin-bottom: 1.25rem; }
+    .calc-options { display: flex; flex-direction: column; gap: .65rem; }
+    .calc-option { display: flex; align-items: center; gap: .75rem; background: var(--navy); border: 2px solid var(--slate-light); border-radius: 8px; padding: .9rem 1.1rem; cursor: pointer; transition: all .2s; font-size: .95rem; }
+    .calc-option:hover { border-color: var(--emerald); }
+    .calc-option.selected { border-color: var(--emerald); background: var(--emerald-glow); }
+    .calc-option .dot { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--slate-light); flex-shrink: 0; transition: all .2s; display: flex; align-items: center; justify-content: center; }
+    .calc-option.selected .dot { border-color: var(--emerald); background: var(--emerald); }
+    .calc-option.selected .dot::after { content: ''; width: 6px; height: 6px; background: var(--navy); border-radius: 50%; }
+    .calc-nav { display: flex; justify-content: space-between; margin-top: 1.5rem; }
+    .calc-nav .btn { min-width: 100px; text-align: center; }
+    .calc-nav .btn:disabled { opacity: .4; cursor: not-allowed; }
+
+    /* RESULTS */
+    .result-card { text-align: center; }
+    .risk-badge { display: inline-block; padding: .6rem 2rem; border-radius: 30px; font-size: 1.5rem; font-weight: 800; margin: 1rem 0; }
+    .risk-low { background: var(--green-glow); border: 2px solid var(--green); color: var(--green); }
+    .risk-medium { background: var(--amber-glow); border: 2px solid var(--amber); color: var(--amber); }
+    .risk-high { background: var(--red-glow); border: 2px solid var(--red); color: var(--red); }
+    .result-score { font-size: 3.5rem; font-weight: 800; margin: .5rem 0; }
+    .result-label { color: var(--text-muted); font-size: 1rem; margin-bottom: 1.5rem; }
+    .result-breakdown { text-align: left; margin: 2rem 0; padding: 1.5rem; background: var(--navy); border-radius: var(--radius); border: 1px solid var(--slate-light); }
+    .result-breakdown h4 { margin-bottom: 1rem; font-size: 1rem; }
+    .result-item { display: flex; justify-content: space-between; align-items: center; padding: .5rem 0; border-bottom: 1px solid var(--slate-light); font-size: .9rem; }
+    .result-item:last-child { border-bottom: none; }
+    .result-item .tag { padding: .15rem .5rem; border-radius: 4px; font-size: .75rem; font-weight: 600; }
+    .tag-good { background: var(--green-glow); color: var(--green); }
+    .tag-warn { background: var(--amber-glow); color: var(--amber); }
+    .tag-bad { background: var(--red-glow); color: var(--red); }
+    .result-tips { text-align: left; margin: 1.5rem 0; }
+    .result-tips h4 { margin-bottom: .75rem; }
+    .result-tips ul { list-style: none; }
+    .result-tips li { padding: .4rem 0; padding-left: 1.5rem; position: relative; color: var(--text-muted); font-size: .9rem; }
+    .result-tips li::before { content: '✓'; position: absolute; left: 0; color: var(--emerald); font-weight: 700; }
+
+    /* HOW IT WORKS */
+    .how { background: var(--slate); border-top: 1px solid var(--slate-light); border-bottom: 1px solid var(--slate-light); }
+    .how-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem; counter-reset: step; }
+    .how-step { text-align: center; padding: 1.5rem; }
+    .how-step::before { counter-increment: step; content: counter(step); display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: var(--emerald-glow); border: 2px solid var(--emerald); color: var(--emerald); font-weight: 800; font-size: 1.25rem; border-radius: 50%; margin: 0 auto 1rem; }
+    .how-step h3 { font-size: 1.1rem; margin-bottom: .5rem; }
+    .how-step p { color: var(--text-muted); font-size: .9rem; }
+
+    /* FEATURES */
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+    .feature-card { background: var(--slate); padding: 1.75rem; border-radius: var(--radius); border: 1px solid var(--slate-light); transition: border-color .2s; }
+    .feature-card:hover { border-color: var(--emerald); }
+    .feature-card .icon { font-size: 1.5rem; margin-bottom: .75rem; }
+    .feature-card h3 { font-size: 1.05rem; margin-bottom: .4rem; }
+    .feature-card p { color: var(--text-muted); font-size: .9rem; }
+
+    /* STATS */
+    .stats { background: linear-gradient(135deg, var(--emerald-dark) 0%, var(--emerald) 100%); padding: 3rem 0; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; text-align: center; }
+    .stat-item .number { font-size: 2.5rem; font-weight: 800; color: var(--navy); }
+    .stat-item .label { color: rgba(15,23,42,.7); font-weight: 500; font-size: .9rem; }
+
+    /* WAITLIST */
+    .waitlist { text-align: center; }
+    .waitlist-form { max-width: 500px; margin: 0 auto; }
+    .waitlist-form form { display: flex; gap: .75rem; flex-wrap: wrap; }
+    .waitlist-form input[type="email"] { flex: 1; min-width: 200px; padding: .75rem 1rem; border-radius: 8px; border: 2px solid var(--slate-light); background: var(--slate); color: var(--text); font-size: 1rem; outline: none; transition: border-color .2s; }
+    .waitlist-form input[type="email"]:focus { border-color: var(--emerald); }
+    .waitlist-form .btn { white-space: nowrap; }
+    .form-note { color: var(--text-dim); font-size: .8rem; margin-top: .75rem; }
+    .waitlist-count { color: var(--emerald); font-weight: 600; font-size: .95rem; margin-bottom: 1.5rem; }
+    .form-success { display: none; background: var(--emerald-glow); border: 1px solid var(--emerald); border-radius: var(--radius); padding: 1.5rem; margin-top: 1rem; color: var(--emerald); font-weight: 600; }
+
+    /* FOOTER */
+    footer { padding: 2.5rem 0; border-top: 1px solid var(--slate); text-align: center; color: var(--text-dim); font-size: .85rem; }
+    footer a { color: var(--text-muted); }
+
+    /* HIDDEN */
+    .hidden { display: none !important; }
+
+    @media (max-width: 640px) {
+      .hero { padding: 3rem 0 2.5rem; }
+      .calc-card { padding: 1.5rem; }
+      section { padding: 3rem 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav>
+    <div class="container">
+      <div class="logo">🛡️ Pay<span>Guard</span></div>
+      <a href="#waitlist" class="nav-cta">Join Waitlist</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-stat">⚠️ 67% of contractors experience late payment at least once</div>
+      <h1>Stop Chasing Payments.<br>Start <em>Getting Paid</em>.</h1>
+      <p>PayGuard protects your cash flow with smart client vetting, milestone invoicing, and automated follow-ups — so you never chase a payment again.</p>
+      <div class="hero-buttons">
+        <a href="#calculator" class="btn btn-primary">🧮 Free Client Risk Score</a>
+        <a href="#waitlist" class="btn btn-outline">Join Waitlist</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section class="problem">
+    <div class="container">
+      <p class="section-label">The Problem</p>
+      <h2 class="section-title">Getting Paid Shouldn't Be Harder Than Doing the Work</h2>
+      <p class="section-sub">You finished the job. You sent the invoice. Then... silence. Sound familiar?</p>
+      <div class="problem-grid">
+        <div class="problem-card">
+          <div class="icon">💸</div>
+          <h3>Late & Missing Payments</h3>
+          <p>The average tradie waits 34 days past the due date to get paid. Cash flow dies while you chase invoices.</p>
+          <div class="quote">"Getting the work done is one thing... Getting paid is another."<br>— r/Contractor</div>
+        </div>
+        <div class="problem-card">
+          <div class="icon">🎯</div>
+          <h3>No Way to Vet Clients</h3>
+          <p>You take the job, do great work, and only then discover the client has a history of disputing invoices and ghosting.</p>
+          <div class="quote">"He paid half upfront then started saying the work wasn't completed properly."<br>— r/freelance</div>
+        </div>
+        <div class="problem-card">
+          <div class="icon">📋</div>
+          <h3>Weak Contracts, No Leverage</h3>
+          <p>Verbal agreements, unclear scope, no milestone payments. When things go wrong, you have zero protection.</p>
+          <div class="quote">"I'm paying $267/month for Jobber and it can't even tell me if a client is going to pay."<br>— r/Contractor</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALCULATOR -->
+  <section class="calculator" id="calculator">
+    <div class="container">
+      <div class="calc-container">
+        <p class="section-label" style="text-align:center;">Free Tool</p>
+        <h2 class="section-title" style="text-align:center;">Client Risk Score Calculator</h2>
+        <p class="section-sub" style="text-align:center; margin-left:auto; margin-right:auto;">Answer 7 quick questions about your next client or job. Get an instant risk score with recommendations.</p>
+        <div class="calc-card" id="calcCard">
+          <!-- Progress -->
+          <div class="calc-progress" id="calcProgress"></div>
+          <!-- Questions rendered by JS -->
+          <div id="calcBody"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how">
+    <div class="container">
+      <p class="section-label" style="text-align:center;">How It Works</p>
+      <h2 class="section-title" style="text-align:center;">Get Paid in 3 Steps</h2>
+      <p class="section-sub" style="text-align:center; margin-left:auto; margin-right:auto;">PayGuard sits between you and the risk — without making things awkward for your client.</p>
+      <div class="how-grid">
+        <div class="how-step">
+          <h3>Vet Your Client</h3>
+          <p>Run a quick risk assessment before you accept the job. Know their payment history and red flags upfront.</p>
+        </div>
+        <div class="how-step">
+          <h3>Lock In Milestones</h3>
+          <p>Set clear payment milestones with auto-generated contracts. Client sees exactly when they pay and what they get.</p>
+        </div>
+        <div class="how-step">
+          <h3>Get Paid Automatically</h3>
+          <p>Smart invoices go out at each milestone. Automated reminders, late fees, and escalation — hands-off for you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features">
+    <div class="container">
+      <p class="section-label">Features</p>
+      <h2 class="section-title">Everything You Need to Protect Your Cash Flow</h2>
+      <p class="section-sub">Built specifically for tradies, contractors, and freelancers who are tired of playing debt collector.</p>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="icon">🔍</div>
+          <h3>Client Risk Scoring</h3>
+          <p>AI-powered risk assessment before you accept a job. Check payment history, company health, and red flags.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">📝</div>
+          <h3>Smart Contracts</h3>
+          <p>Auto-generate professional contracts with clear milestones, payment terms, and scope boundaries in 2 minutes.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">⚡</div>
+          <h3>Milestone Invoicing</h3>
+          <p>Break big jobs into payment milestones. Auto-invoice at each stage — no more waiting until the end to get paid.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">🔔</div>
+          <h3>Auto Follow-Ups</h3>
+          <p>Friendly → firm → formal. Automated payment reminders that escalate tone based on how overdue the invoice is.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">📊</div>
+          <h3>Cash Flow Dashboard</h3>
+          <p>See exactly what's owed, what's overdue, and what's coming in. Know your cash position at a glance.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">🏦</div>
+          <h3>Payment Gateway</h3>
+          <p>Accept card, bank transfer, or crypto. One-click payment links that make it stupidly easy for clients to pay you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="number">67%</div>
+          <div class="label">of contractors face late payment</div>
+        </div>
+        <div class="stat-item">
+          <div class="number">34 days</div>
+          <div class="label">average payment delay</div>
+        </div>
+        <div class="stat-item">
+          <div class="number">$78K</div>
+          <div class="label">avg annual cash tied up in unpaid invoices</div>
+        </div>
+        <div class="stat-item">
+          <div class="number">15hrs</div>
+          <div class="label">per month spent chasing payments</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WAITLIST -->
+  <section class="waitlist" id="waitlist">
+    <div class="container">
+      <p class="section-label">Early Access</p>
+      <h2 class="section-title">Join the Waitlist</h2>
+      <p class="section-sub" style="margin-left:auto; margin-right:auto;">Be the first to know when PayGuard launches. Early members get lifetime pricing.</p>
+      <div class="waitlist-form">
+        <form id="waitlistForm" action="https://formspree.io/f/xpwzpbjp" method="POST">
+          <input type="email" name="email" placeholder="you@business.com" required>
+          <input type="hidden" name="source" value="payguard-landing">
+          <input type="hidden" name="calculator_used" id="calcUsedField" value="no">
+          <button type="submit" class="btn btn-primary">Get Early Access</button>
+        </form>
+        <p class="form-note">No spam, no BS. Just launch updates and early access.</p>
+        <div class="form-success" id="formSuccess">
+          🎉 You're on the list! We'll email you when PayGuard is ready.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <p>© 2026 PayGuard · Built by <a href="https://originalsolutions.com.au" target="_blank">Original Solutions</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // ========== CALCULATOR ==========
+    const questions = [
+      {
+        id: 'clientType',
+        title: 'Who is the client?',
+        sub: 'Different client types carry different payment risk.',
+        options: [
+          { label: 'Government / council', score: 5 },
+          { label: 'Large business (50+ employees)', score: 4 },
+          { label: 'Small business (2–50 employees)', score: 3 },
+          { label: 'Homeowner', score: 2 },
+          { label: 'Startup / new business', score: 1 },
+        ]
+      },
+      {
+        id: 'referral',
+        title: 'How did they find you?',
+        sub: 'Referral source tells you a lot about intent.',
+        options: [
+          { label: 'Referred by a trusted client', score: 5 },
+          { label: 'Found me on Google / my website', score: 4 },
+          { label: 'Social media or marketplace', score: 3 },
+          { label: 'Cold outreach from them', score: 2 },
+          { label: 'Random / unclear source', score: 1 },
+        ]
+      },
+      {
+        id: 'contract',
+        title: 'Is there a signed contract?',
+        sub: 'Contracts are your #1 protection against disputes.',
+        options: [
+          { label: 'Yes, detailed with milestones & payment terms', score: 5 },
+          { label: 'Yes, basic written agreement', score: 4 },
+          { label: 'Email confirmation only', score: 2 },
+          { label: 'Verbal agreement / handshake', score: 1 },
+          { label: 'Nothing — they just want me to start', score: 0 },
+        ]
+      },
+      {
+        id: 'upfront',
+        title: 'Are they paying anything upfront?',
+        sub: 'Upfront payment is the strongest signal of intent to pay.',
+        options: [
+          { label: '50% or more upfront', score: 5 },
+          { label: '25–49% deposit', score: 4 },
+          { label: '10–24% deposit', score: 3 },
+          { label: 'Small booking fee only', score: 2 },
+          { label: 'Nothing — "pay on completion"', score: 0 },
+        ]
+      },
+      {
+        id: 'communication',
+        title: 'How\'s their communication?',
+        sub: 'Communication style predicts payment behaviour.',
+        options: [
+          { label: 'Responsive, clear, professional', score: 5 },
+          { label: 'Generally good, occasional delays', score: 4 },
+          { label: 'Slow to respond, vague answers', score: 2 },
+          { label: 'Pushy, wants everything yesterday', score: 1 },
+          { label: 'Rude, dismissive, or avoids questions about payment', score: 0 },
+        ]
+      },
+      {
+        id: 'projectSize',
+        title: 'What\'s the project value?',
+        sub: 'Larger projects carry more financial risk if payment fails.',
+        options: [
+          { label: 'Under $1,000', score: 5 },
+          { label: '$1,000 – $5,000', score: 4 },
+          { label: '$5,000 – $15,000', score: 3 },
+          { label: '$15,000 – $50,000', score: 2 },
+          { label: 'Over $50,000', score: 1 },
+        ]
+      },
+      {
+        id: 'history',
+        title: 'Any red flags from their history?',
+        sub: 'Past behaviour is the best predictor of future behaviour.',
+        options: [
+          { label: 'Repeat client — always paid on time', score: 5 },
+          { label: 'New client, but strong online reviews / reputation', score: 4 },
+          { label: 'New client, no info available', score: 2 },
+          { label: 'Heard mixed things from other contractors', score: 1 },
+          { label: 'Known for disputes, non-payment, or bad reviews', score: 0 },
+        ]
+      },
+    ];
+
+    let currentQ = 0;
+    const answers = new Array(questions.length).fill(null);
+
+    function renderProgress() {
+      const el = document.getElementById('calcProgress');
+      el.innerHTML = questions.map((_, i) => {
+        let cls = 'bar';
+        if (i < currentQ) cls += ' done';
+        if (i === currentQ) cls += ' active';
+        return `<div class="${cls}"></div>`;
+      }).join('');
+    }
+
+    function renderQuestion() {
+      const q = questions[currentQ];
+      const body = document.getElementById('calcBody');
+      body.innerHTML = `
+        <div class="calc-question">
+          <h3>${q.title}</h3>
+          <p>${q.sub}</p>
+          <div class="calc-options">
+            ${q.options.map((opt, i) => `
+              <div class="calc-option ${answers[currentQ] === i ? 'selected' : ''}" data-idx="${i}">
+                <div class="dot"></div>
+                <span>${opt.label}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+        <div class="calc-nav">
+          <button class="btn btn-outline" onclick="prevQ()" ${currentQ === 0 ? 'disabled' : ''}>← Back</button>
+          <button class="btn btn-primary" onclick="nextQ()" id="nextBtn" ${answers[currentQ] === null ? 'disabled' : ''}>${currentQ === questions.length - 1 ? 'Get My Score →' : 'Next →'}</button>
+        </div>
+      `;
+      body.querySelectorAll('.calc-option').forEach(el => {
+        el.addEventListener('click', () => {
+          answers[currentQ] = parseInt(el.dataset.idx);
+          renderQuestion();
+          renderProgress();
+        });
+      });
+      renderProgress();
+    }
+
+    function prevQ() {
+      if (currentQ > 0) { currentQ--; renderQuestion(); }
+    }
+
+    function nextQ() {
+      if (answers[currentQ] === null) return;
+      if (currentQ < questions.length - 1) {
+        currentQ++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      let total = 0;
+      const maxScore = questions.length * 5;
+      const breakdown = questions.map((q, i) => {
+        const score = q.options[answers[i]].score;
+        total += score;
+        return { title: q.title, choice: q.options[answers[i]].label, score };
+      });
+
+      const pct = Math.round((total / maxScore) * 100);
+      let riskLevel, riskClass, riskEmoji, tips;
+
+      if (pct >= 70) {
+        riskLevel = 'LOW RISK';
+        riskClass = 'risk-low';
+        riskEmoji = '✅';
+        tips = [
+          'Good signs — this looks like a solid client',
+          'Still get a signed contract with clear payment terms',
+          'Set up milestone payments for extra protection',
+          'Send professional invoices promptly at each milestone',
+          'Keep all communication documented (email > verbal)'
+        ];
+      } else if (pct >= 40) {
+        riskLevel = 'MEDIUM RISK';
+        riskClass = 'risk-medium';
+        riskEmoji = '⚠️';
+        tips = [
+          'Proceed with caution — extra safeguards recommended',
+          'Require a deposit of at least 30-50% before starting',
+          'Use milestone payments — never do all work before payment',
+          'Get EVERYTHING in writing — scope, timeline, payment terms',
+          'Set a clear escalation path for late payments in the contract',
+          'Consider a late payment fee clause (e.g., 1.5% per week)'
+        ];
+      } else {
+        riskLevel = 'HIGH RISK';
+        riskClass = 'risk-high';
+        riskEmoji = '🚨';
+        tips = [
+          'Strong recommendation: decline or demand full upfront payment',
+          'Multiple red flags detected — high chance of payment issues',
+          'If you proceed: 50%+ deposit, strict milestones, written contract',
+          'Do NOT start any work without a signed contract and deposit cleared',
+          'Check if they have disputes with other contractors (ask around)',
+          'Consider payment escrow for large projects'
+        ];
+      }
+
+      document.getElementById('calcUsedField').value = 'yes';
+
+      const body = document.getElementById('calcBody');
+      body.innerHTML = `
+        <div class="result-card">
+          <div class="risk-badge ${riskClass}">${riskEmoji} ${riskLevel}</div>
+          <div class="result-score">${pct}/100</div>
+          <div class="result-label">Client Payment Reliability Score</div>
+
+          <div class="result-breakdown">
+            <h4>Score Breakdown</h4>
+            ${breakdown.map(b => `
+              <div class="result-item">
+                <span>${b.title.replace('?','')}</span>
+                <span class="tag ${b.score >= 4 ? 'tag-good' : b.score >= 2 ? 'tag-warn' : 'tag-bad'}">
+                  ${b.score >= 4 ? '✓ Good' : b.score >= 2 ? '⚠ Caution' : '✗ Risk'}
+                </span>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="result-tips">
+            <h4>💡 Recommendations</h4>
+            <ul>${tips.map(t => `<li>${t}</li>`).join('')}</ul>
+          </div>
+
+          <div style="margin-top:2rem; display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+            <a href="#waitlist" class="btn btn-primary">🛡️ Get PayGuard — Automate This</a>
+            <button class="btn btn-outline" onclick="resetCalc()">↻ Score Another Client</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('calcProgress').innerHTML = questions.map(() =>
+        '<div class="bar done"></div>'
+      ).join('');
+    }
+
+    function resetCalc() {
+      currentQ = 0;
+      answers.fill(null);
+      renderQuestion();
+    }
+
+    // Init
+    renderQuestion();
+
+    // ========== WAITLIST FORM ==========
+    const form = document.getElementById('waitlistForm');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector('button');
+      btn.textContent = 'Joining...';
+      btn.disabled = true;
+
+      try {
+        await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        });
+        form.style.display = 'none';
+        document.getElementById('formSuccess').style.display = 'block';
+      } catch {
+        btn.textContent = 'Get Early Access';
+        btn.disabled = false;
+        alert('Something went wrong. Please try again.');
+      }
+    });
+  </script>
+</body>
+</html>
